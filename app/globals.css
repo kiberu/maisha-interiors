@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Maisha Interiors Brand Colors - from Brand Guide */
+    --background: 0 0% 100%; /* Pure White #FFFFFF */
+    --foreground: 0 0% 12%; /* Charcoal Black #1E1E1E */
+    
+    /* Primary - Maisha Orange #E97F35 */
+    --primary: 24 81% 56%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Warm Beige #F5EDE3 */
+    --secondary: 33 50% 93%;
+    --secondary-foreground: 0 0% 12%;
+    
+    /* Muted - Light neutral backgrounds */
+    --muted: 33 50% 96%;
+    --muted-foreground: 0 0% 45%;
+    
+    /* Accent - Maisha Orange (same as primary) */
+    --accent: 24 81% 56%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Card and border colors - using warm neutrals */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --border: 33 30% 90%;
+    --input: 33 30% 90%;
+    --ring: 24 81% 56%;
+    
+    /* Radius - soft corners for modern minimalism */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 12%; /* Charcoal Black */
+    --foreground: 0 0% 93%;
+    --primary: 24 81% 56%; /* Maisha Orange */
+    --primary-foreground: 0 0% 12%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 24 81% 56%;
+    --accent-foreground: 0 0% 12%;
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 93%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 24 81% 56%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  
+  /* Elegant spacing following brand guide */
+  p {
+    line-height: 1.7;
+  }
 }
